@@ -7,6 +7,9 @@
 // closest to a PASS, so it exercises the "mostly ready, one document
 // outstanding" path through pre-flight rather than an all-fail grant.
 
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import { loadProfile } from "../src/profile/index.js";
 import { evaluateGrant } from "../src/eligibility/index.js";
 import { runPreflight } from "../src/preflight/index.js";
@@ -16,6 +19,15 @@ import { checkPolicyGate } from "../src/policy/index.js";
 import { renderAnswer } from "../src/drafting/index.js";
 import { manualAdapter, ingest, nswFinderAdapter } from "../src/ingestion/index.js";
 import { cbp2026 } from "../test-fixtures/grants/index.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const TRACKER_STATE_PATH = path.join(__dirname, "../data/tracker-state.json");
+const OUTPUT_DIR = path.join(__dirname, "../output");
+
+// This is a smoke test meant to be re-run repeatedly and produce the same
+// result each time — reset tracker state first so it doesn't accumulate
+// duplicate acquittal obligations across runs.
+fs.rmSync(TRACKER_STATE_PATH, { force: true });
 
 async function main() {
   console.log("=== Ingestion ===");
@@ -47,6 +59,11 @@ async function main() {
   console.log("\n=== Export pack (snapshot while not ready) ===");
   const pack = generateExportPack(grant, verdict, preflight1, incompletePackage);
   console.log(pack.markdown);
+
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const packPath = path.join(OUTPUT_DIR, `${pack.grant.replace(/[^a-z0-9.-]/gi, "_")}-export-pack.md`);
+  fs.writeFileSync(packPath, pack.markdown);
+  console.log(`(written to ${path.relative(process.cwd(), packPath)})`);
 
   console.log("\n=== Tracker ===");
   const grantId = verdict.grant;
