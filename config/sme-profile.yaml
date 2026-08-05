@@ -1,0 +1,175 @@
+# Skyline Tech Collective — SME Profile (§5.2 schema)
+#
+# STATUS: FICTIONAL TEST FIXTURE. Not WSTI, not any real entity.
+# Same *shape* as the real org's situation (Western Sydney, digital-skills social
+# enterprise, no confirmed DGR, mid-incorporation) so it exercises the eligibility
+# engine realistically — but every identifying detail below is invented.
+#
+# Every field carries value / source / as_at per §5.2's provenance requirement.
+# source: "fictional" = invented for this test fixture, not real data of any kind.
+
+organisation:
+  legal_name:
+    value: "Skyline Tech Collective"
+    source: "fictional"
+    as_at: "2026-08-05"
+  trading_name:
+    value: "Skyline"
+    source: "fictional"
+    as_at: "2026-08-05"
+  mission:
+    value: "Delivers digital-skills workshops and technical consulting to small businesses in Western Sydney"
+    source: "fictional"
+    as_at: "2026-08-05"
+  partnerships:
+    value: "Partnered with a local youth-employment charity; programs run out of a shared community hub"
+    source: "fictional"
+    as_at: "2026-08-05"
+
+abn:
+  abn_number:
+    value: "98 765 432 109"
+    source: "fictional"
+    as_at: "2026-08-05"
+  abn_status:
+    value: "Active"
+    source: "fictional"
+    as_at: "2026-08-05"
+  entity_type:
+    value: "Incorporated Association (NSW)"
+    source: "fictional"
+    as_at: "2026-08-05"
+  gst_registered:
+    value: false
+    source: "fictional"
+    as_at: "2026-08-05"
+  dgr_endorsed:
+    value: false
+    source: "fictional — mirrors the real org's unconfirmed DGR status"
+    as_at: "2026-08-05"
+  acnc_registered:
+    value: false
+    source: "fictional"
+    as_at: "2026-08-05"
+  ato_charity_type:
+    value: "N/A — not ACNC registered"
+    source: "fictional"
+    as_at: "2026-08-05"
+  main_business_location:
+    value: "Western Sydney, NSW"
+    source: "fictional"
+    as_at: "2026-08-05"
+
+legal_structure:
+  current:
+    value: "Incorporated Association (NSW)"
+    source: "fictional"
+    as_at: "2026-08-05"
+  planned_structure:
+    value: "Pty Ltd"
+    expected_date: "Q4 2026"
+    source: "fictional — mirrors the real org's pending Pty Ltd conversion"
+    as_at: "2026-08-05"
+
+industry:
+  anzsic_code:
+    value: "8299 — Adult, Community and Other Education (best-fit guess)"
+    source: "fictional — needs verification against actual ANZSIC classification"
+    as_at: "2026-08-05"
+  delivery_themes:
+    value: ["digital skills", "AI/tech capability building", "small business technical consulting", "youth & community capability"]
+    source: "fictional"
+    as_at: "2026-08-05"
+
+location:
+  lga:
+    value: "Parramatta City Council"
+    source: "fictional"
+    as_at: "2026-08-05"
+  postcode:
+    value: "2150"
+    source: "fictional"
+    as_at: "2026-08-05"
+  nsw_electoral_district:
+    value: "Parramatta"
+    source: "fictional"
+    as_at: "2026-08-05"
+
+financials:
+  annual_turnover:
+    FY24:
+      value: 45000
+      source: "fictional"
+      as_at: "2026-08-05"
+    FY25:
+      value: 68000
+      source: "fictional"
+      as_at: "2026-08-05"
+    FY26_projected:
+      value: 80000
+      source: "fictional"
+      as_at: "2026-08-05"
+  fte_count:
+    paid_fte:
+      value: 0
+      source: "fictional"
+      as_at: "2026-08-05"
+    volunteer_count:
+      value: 8
+      source: "fictional"
+      as_at: "2026-08-05"
+  years_trading:
+    value: 2
+    source: "fictional"
+    as_at: "2026-08-05"
+
+ownership_attributes:
+  women_majority_owned:
+    value: "unknown"
+    source: "unconfirmed — not guessed"
+    as_at: "2026-08-05"
+  aboriginal_torres_strait_islander_owned:
+    value: "unknown"
+    source: "unconfirmed — not guessed"
+    as_at: "2026-08-05"
+  regional:
+    value: false
+    source: "fictional — Western Sydney metro, not classified regional"
+    as_at: "2026-08-05"
+
+ip_position:
+  value: "None held"
+  source: "fictional"
+  as_at: "2026-08-05"
+
+insurance:
+  public_liability_held:
+    value: false
+    source: "fictional — Certificate of Currency not yet obtained"
+    as_at: "2026-08-05"
+  cover_level:
+    value: "unknown"
+    source: "unconfirmed — not guessed"
+    as_at: "2026-08-05"
+
+grant_history:
+  past_grants:
+    value: []
+    source: "fictional — no prior grants on record"
+    as_at: "2026-08-05"
+  unacquitted_grants:
+    value: []
+    source: "fictional — none outstanding"
+    as_at: "2026-08-05"
+
+auspice_partners:
+  value:
+    - name: "Local youth-employment charity (fictional)"
+      relationship_status: "informal partner — auspicing arrangement not yet formalised"
+  source: "fictional"
+  as_at: "2026-08-05"
+
+authorised_signatories:
+  value: []
+  source: "unconfirmed — NEEDS-INPUT. No named signatory captured yet."
+  as_at: "2026-08-05"

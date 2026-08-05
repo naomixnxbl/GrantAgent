@@ -1,0 +1,14 @@
+{
+  "name": "skyline-grants-tool",
+  "version": "0.1.0",
+  "description": "Single-tenant grant-matching tool, developed against a fictional test-fixture SME profile",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "dotenv": "^16.4.5"
+  }
+}

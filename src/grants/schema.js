@@ -1,0 +1,56 @@
+// Grant record shape — §5.1 of the plan.
+//
+// This is deliberately business-agnostic: it describes the GRANT, and would
+// be identical for any applicant. Never mix WSTI/Skyline-specific facts in
+// here — those belong only in the profile (src/profile).
+//
+// This file documents the shape via JSDoc rather than enforcing it with a
+// validation library yet — add one (e.g. zod) once the ingestion pipeline
+// is producing real records and the shape has proven itself against a few
+// hand-modeled examples.
+
+/**
+ * @typedef {Object} GrantRecord
+ * @property {string} sourcePortal
+ * @property {string} administeringAgency
+ * @property {"open-competitive"|"targeted"|"demand-driven"|"eoi-detailed"} processArchetype
+ * @property {string} roundNumber
+ * @property {{open: string, close: string, tz: string}} dates
+ * @property {{floor: number, ceiling: number}} amount
+ * @property {{percent: number, cashOrInKind: string, variesByClass: boolean}} coContribution
+ * @property {string[]} eligibleExpenditure
+ * @property {string[]} ineligibleExpenditure
+ * @property {EligibilityRule[]} eligibilityRuleSet
+ * @property {AssessmentCriterion[]} assessmentCriteria
+ * @property {DocumentRequirement[]} requiredDocuments
+ * @property {"permitted"|"prohibited"|"conditional"|"unknown"} aiPolicy
+ * @property {string} aiPolicySourceClause
+ * @property {"permitted"|"prohibited"|"conditional"|"unknown"} automationPolicy
+ * @property {string} guidelinesUrl
+ * @property {string} guidelinesRevisionDate
+ */
+
+/**
+ * @typedef {Object} EligibilityRule
+ * @property {string} criterionId
+ * @property {string} criterionText - verbatim from the guidelines, never paraphrased
+ * @property {string} guidelinesClauseRef
+ * @property {"hard-statutory"|"hard-program"|"soft"} severity
+ */
+
+/**
+ * @typedef {Object} AssessmentCriterion
+ * @property {string} id
+ * @property {string} text
+ * @property {number} weight
+ * @property {{min: number, max: number, unit: "words"|"chars"}} cap
+ */
+
+/**
+ * @typedef {Object} DocumentRequirement
+ * @property {string} role
+ * @property {boolean} mandatory
+ * @property {string[]} acceptedFormats
+ */
+
+export {};
