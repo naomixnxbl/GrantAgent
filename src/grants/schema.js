@@ -39,6 +39,18 @@
  * @property {string} profileField - dot path into the profile (e.g. "abn.dgr_endorsed")
  * @property {"equals"|"not-equals"|"gte"|"lte"|"gt"|"lt"|"in"|"not-in"|"truthy"|"falsy"} operator
  * @property {*} [expectedValue] - comparison operand; unused by truthy/falsy
+ * @property {RuleRemediation} [remediation] - what fixes a not-met result on this rule (§4.2.2).
+ *   Hand-authored alongside the rule, since fixability is a fact about the grant's
+ *   requirement, not something the engine can infer from the profile alone.
+ */
+
+/**
+ * @typedef {Object} RuleRemediation
+ * @property {"immediate"|"short-term"|"structural"|"workaround"|"unfixable"|"wait"} fixabilityClass
+ * @property {string} action - what WSTI would have to do
+ * @property {number|null} timelineDays - realistic days to complete the fix; null if not time-based (e.g. unfixable)
+ * @property {string[]} [evidenceProduced] - documents/facts the fix produces
+ * @property {string} [caveat] - e.g. "structural — seek your own advice"
  */
 
 /**

@@ -6,9 +6,7 @@
 //
 // TODO (rest of Milestone 2): hand-model the first 3 real grants in
 // test-fixtures/grants/ — see the PROJECT-PLAN.md "Next action" list
-// (MVP Ventures, CBP 2026, City of Sydney Small Business Grant) — and wire
-// the remediation resolver (src/remediation) into the not-met/indeterminate
-// branch below.
+// (MVP Ventures, CBP 2026, City of Sydney Small Business Grant).
 
 import { getField } from "../profile/index.js";
 
@@ -35,7 +33,7 @@ const OPERATORS = {
  */
 export function evaluateGrant(grant, profile) {
   const perRuleResults = (grant.eligibilityRuleSet || []).map((rule) =>
-    evaluateRule(rule, profile)
+    evaluateRule(rule, profile, grant)
   );
 
   const hasFailure = perRuleResults.some((r) => r.outcome === "not-met");
@@ -59,7 +57,7 @@ export function evaluateGrant(grant, profile) {
  * unrecognised operator all produce "indeterminate" (→ NEEDS-INPUT), never
  * a silently wrong PASS or FAIL (§5.2).
  */
-function evaluateRule(rule, profile) {
+function evaluateRule(rule, profile, grant) {
   const fact = getField(profile, rule.profileField);
   const compare = OPERATORS[rule.operator];
 
@@ -70,10 +68,11 @@ function evaluateRule(rule, profile) {
     outcome: "indeterminate",
     severity: rule.severity,
     profileFactUsed: null,
-    remediation: null, // TODO: see src/remediation
+    remediation: null,
   };
 
   if (fact == null || fact.value === "unknown" || !compare) {
+    result.remediation = buildIndeterminateRemediation(rule);
     return result;
   }
 
@@ -84,5 +83,72 @@ function evaluateRule(rule, profile) {
     asAt: fact.as_at,
   };
   result.outcome = compare(fact.value, rule.expectedValue) ? "met" : "not-met";
+
+  if (result.outcome === "not-met") {
+    result.remediation = buildNotMetRemediation(rule, grant);
+  }
+
   return result;
+}
+
+/**
+ * A missing/unknown profile fact is always "immediate" to fix: go find out
+ * the fact. This doesn't depend on rule.remediation (that's about fixing the
+ * underlying business reality, not filling in a data gap) so it's built the
+ * same way regardless of whether the grant author supplied one.
+ */
+function buildIndeterminateRemediation(rule) {
+  return {
+    fixabilityClass: "immediate",
+    action: `Confirm the profile fact at "${rule.profileField}" — currently missing or unconfirmed.`,
+    timelineDays: null,
+    inTimeForThisDeadline: null,
+    evidenceProduced: [],
+    caveat: null,
+    // Populated across the whole grant set by src/remediation's aggregator,
+    // not knowable from a single grant's evaluation (§4.2.2).
+    otherGrantsUnlocked: [],
+  };
+}
+
+/**
+ * A not-met result is only as good as the remediation info the grant author
+ * hand-modeled onto the rule (§5.1 RuleRemediation). Without it, the failure
+ * is real but the fix is unknown — surfaced honestly as "unfixable" rather
+ * than guessed, per §4.2.2's "don't manufacture hope".
+ */
+function buildNotMetRemediation(rule, grant) {
+  const r = rule.remediation;
+  if (!r) {
+    return {
+      fixabilityClass: "unfixable",
+      action: null,
+      timelineDays: null,
+      inTimeForThisDeadline: null,
+      evidenceProduced: [],
+      caveat: "Not yet classified — no remediation modeled for this rule.",
+      otherGrantsUnlocked: [],
+    };
+  }
+
+  return {
+    fixabilityClass: r.fixabilityClass,
+    action: r.action,
+    timelineDays: r.timelineDays ?? null,
+    inTimeForThisDeadline: inTimeForDeadline(r.timelineDays, grant),
+    evidenceProduced: r.evidenceProduced || [],
+    caveat: r.caveat || null,
+    otherGrantsUnlocked: [],
+  };
+}
+
+/**
+ * Whether a fix with the given timeline would still land before the grant's
+ * close date. Null (not "false") when either side of the comparison is
+ * unknown — this is a fact we can't determine, not one we're asserting no to.
+ */
+function inTimeForDeadline(timelineDays, grant) {
+  if (timelineDays == null || !grant?.dates?.close) return null;
+  const daysUntilClose = (new Date(grant.dates.close) - Date.now()) / (1000 * 60 * 60 * 24);
+  return daysUntilClose >= timelineDays;
 }
