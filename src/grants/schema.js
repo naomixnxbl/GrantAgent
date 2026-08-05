@@ -36,6 +36,9 @@
  * @property {string} criterionText - verbatim from the guidelines, never paraphrased
  * @property {string} guidelinesClauseRef
  * @property {"hard-statutory"|"hard-program"|"soft"} severity
+ * @property {string} profileField - dot path into the profile (e.g. "abn.dgr_endorsed")
+ * @property {"equals"|"not-equals"|"gte"|"lte"|"gt"|"lt"|"in"|"not-in"|"truthy"|"falsy"} operator
+ * @property {*} [expectedValue] - comparison operand; unused by truthy/falsy
  */
 
 /**
